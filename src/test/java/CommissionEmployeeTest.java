@@ -19,4 +19,20 @@ class CommissionEmployeeTest {
         emp.increaseSales(num3);
         assertEquals(total, emp.getSales());
     }
+
+    //Test that holiday bonus is 0
+    @Test
+    void testHolidayBonus() {
+        double bonus = 0.0;
+        assertEquals(bonus, emp.holidayBonus());
+    }
+
+    //Test annual raise of 0.2%
+    @Test
+    void testAnnualRaise() {
+        double newRate = .0305; //Clint's rate after 2 annual raises
+        emp.annualRaise();
+        emp.annualRaise();
+        assertEquals(newRate,emp.getRate());
+    }
 }
