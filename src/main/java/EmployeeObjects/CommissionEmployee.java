@@ -8,6 +8,7 @@ import EmployeeBlueprints.EmployeeType;
  * @author lhartman2
  * @version 1.0.1
  */
+@EmployeeObjects.EmployeeType(type = "Commission")
 public final class CommissionEmployee extends Employee {
     
     private double sales;
@@ -22,7 +23,7 @@ public final class CommissionEmployee extends Employee {
      * @param job String for the job title
      * @param r double for the commission rate
      */
-    public CommissionEmployee(String fn, String ln, int en, String dept, String job, double r)
+    public CommissionEmployee(String fn, String ln, int en, String dept, String job, @PayRate(type = "Commission") double r)
     {
         super(fn, ln, en, dept, job, EmployeeType.COMMISSION);
         rate = r;
@@ -70,6 +71,7 @@ public final class CommissionEmployee extends Employee {
      * @return a double for the pay
      */
     @Override
+    @WeeklyPayCalculator
     public double calculateWeeklyPay()
     {
         return rate * sales;

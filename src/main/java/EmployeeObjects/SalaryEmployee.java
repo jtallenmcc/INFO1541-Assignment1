@@ -1,6 +1,5 @@
 package EmployeeObjects;
 
-
 import EmployeeBlueprints.Employee;
 import EmployeeBlueprints.EmployeeType;
 
@@ -9,6 +8,7 @@ import EmployeeBlueprints.EmployeeType;
  * @author lhartman2
  * @version 1.0.1
  */
+@EmployeeObjects.EmployeeType(type = "Salary")
 public final class SalaryEmployee extends Employee {
     
     private double salary;
@@ -22,7 +22,7 @@ public final class SalaryEmployee extends Employee {
      * @param job String for the job title
      * @param s double for the salary
      */
-    public SalaryEmployee(String fn, String ln, int en, String dept, String job, double s)
+    public SalaryEmployee(String fn, String ln, int en, String dept, String job, @PayRate(type = "Salary") double s)
     {
         super(fn, ln, en, dept, job, EmployeeType.SALARY);
         salary = s;
@@ -33,6 +33,7 @@ public final class SalaryEmployee extends Employee {
      * @return double for the weekly pay
      */
     @Override
+    @WeeklyPayCalculator
     public double calculateWeeklyPay()
     {
         double pay = (double)Math.round(salary/52*100)/100;

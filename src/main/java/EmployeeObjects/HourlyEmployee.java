@@ -8,7 +8,7 @@ import EmployeeBlueprints.EmployeeType;
  * @author lhartman2
  * @version 1.0.1
  */
-
+@EmployeeObjects.EmployeeType(type = "Hourly")
 public final class HourlyEmployee extends Employee {
     private double wage;
     private double hoursWorked;
@@ -22,7 +22,7 @@ public final class HourlyEmployee extends Employee {
      * @param job String for the job title
      * @param w double for the wage/hourly pay
      */
-    public HourlyEmployee(String fn, String ln, int en, String dept, String job, double w)
+    public HourlyEmployee(String fn, String ln, int en, String dept, String job, @PayRate(type = "Hourly") double w)
     {
         super(fn, ln, en, dept, job, EmployeeType.HOURLY);
         wage = w;
@@ -70,6 +70,7 @@ public final class HourlyEmployee extends Employee {
      * @return a double for the weekly pay
      */
     @Override
+    @WeeklyPayCalculator
     public double calculateWeeklyPay()
     {
         double pay = wage * hoursWorked;
