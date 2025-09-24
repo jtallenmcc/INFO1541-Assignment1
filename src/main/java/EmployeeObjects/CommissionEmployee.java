@@ -12,6 +12,7 @@ import EmployeeBlueprints.EmployeeType;
 public final class CommissionEmployee extends Employee {
     
     private double sales;
+    @PayRate(type = "Commission")
     private double rate;
 
     /**
@@ -23,7 +24,7 @@ public final class CommissionEmployee extends Employee {
      * @param job String for the job title
      * @param r double for the commission rate
      */
-    public CommissionEmployee(String fn, String ln, int en, String dept, String job, @PayRate(type = "Commission") double r)
+    public CommissionEmployee(String fn, String ln, int en, String dept, String job, double r)
     {
         super(fn, ln, en, dept, job, EmployeeType.COMMISSION);
         rate = r;

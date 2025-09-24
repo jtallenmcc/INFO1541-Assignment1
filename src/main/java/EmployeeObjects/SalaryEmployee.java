@@ -10,7 +10,8 @@ import EmployeeBlueprints.EmployeeType;
  */
 @EmployeeObjects.EmployeeType(type = "Salary")
 public final class SalaryEmployee extends Employee {
-    
+
+    @PayRate(type = "Salary")
     private double salary;
 
     /**
@@ -22,7 +23,7 @@ public final class SalaryEmployee extends Employee {
      * @param job String for the job title
      * @param s double for the salary
      */
-    public SalaryEmployee(String fn, String ln, int en, String dept, String job, @PayRate(type = "Salary") double s)
+    public SalaryEmployee(String fn, String ln, int en, String dept, String job, double s)
     {
         super(fn, ln, en, dept, job, EmployeeType.SALARY);
         salary = s;
